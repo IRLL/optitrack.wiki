@@ -1,6 +1,9 @@
+# Getting Started
+This is a quick start guide to tracking robots with the Optitrack system and integrating the output with ROS. Optitrack uses an array of cameras to identify optical markers and can group collections of markers into rigid bodies. This tutorial will use pre-made rigid bodies but custom rigid bodies can be easily created (see [Defining Rigid Bodies](https://github.com/IRLL/Optitrack/wiki/Defining-Rigid-Bodies).
+
 Note: All files and paths referenced are relative to C:\Users\Optitrack\Documents\ROS_Robot_Tracking\
 
-Prep:
+# Preperation
 Mark desired robots with pre defined marker layouts
 Turn on Optitrack system
 
