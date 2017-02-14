@@ -1,30 +1,39 @@
 # Getting Started
-This is a quick start guide to tracking robots with the Optitrack system and integrating the output with ROS. Optitrack uses an array of cameras to identify optical markers and can group collections of markers into rigid bodies. This tutorial will use pre-made rigid bodies but custom rigid bodies can be easily created (see [Defining Rigid Bodies](https://github.com/IRLL/Optitrack/wiki/Defining-Rigid-Bodies).
+This is a quick start guide to tracking robots with the Optitrack system and integrating the output with ROS. Optitrack uses an array of cameras to identify optical markers and can group collections of markers into rigid bodies. This tutorial will use pre-made rigid bodies, however, custom rigid bodies can be easily created (see [Defining Rigid Bodies](https://github.com/IRLL/Optitrack/wiki/Defining-Rigid-Bodies)).
 
-Note: All files and paths referenced are relative to C:\Users\Optitrack\Documents\ROS_Robot_Tracking\
+Software needed can be found here: [Optitrack Software](https://github.com/IRLL/Optitrack)
 
-# Preperation
-Mark desired robots with pre defined marker layouts
-Turn on Optitrack system
+Note: All files and paths on the Optitrack computer are relative to C:\Users\Optitrack\Documents\ROS_Robot_Tracking\
 
-On motive computer:
-Start up Motive
-Open project Streaming.ttp
-Drag + drop desired rigid bodies .tra files from Rigid Bodies\ into Motive
-Open data streaming panel.
-(Verify settings are correct: local interface, up axis, multicast interface, vrpn broadcast port).
-Verify that "Broadcast Frame Data" is checked under the VRPN Streaming Engine section.
-Ideally no settings will have to be changed since they should be set when Streaming.ttp was opened.
+# Preparation
+In this tutorial we will be tracking a Turtlebot. Initial preparation consists of the following steps:
 
+1. Place markers on a Turtlebot according to ([TurtlebotA](https://github.com/IRLL/Optitrack/wiki/Rigid-Bodies#turtlebota)).
+2. Turn on Optitrack system. Make sure that all cameras are lit up and the Optitrack computer is running.
+3. Start up the Motive tracking software.
 
-On your computer:
-Connect to motive wifi network
-Run "roscore" (with local rosmaster ip)
-Run in seperate terminal "roslaunch vrpn_client_ros server:=motive computer ip, probably 192.168.0.79"
-Wait for vrpn_client_ros to inform you that it has found a new sender
+# Tracking Robot
+The following steps will set up Motive with the proper calibration and rigid body settings.
 
-You are now ready to use your robot position with ROS!
-vrpn_client_ros publishes a geometry_msgs/Pose msg to /vrpn_client_node/[RigidBodyName]/pose
+1. Open project Streaming.ttp
+2. Drag and drop TurtlebotA.tra from the 'Rigid Bodies' folder into Motive.
 
-When shutting down:
-Please try not to save the project if prompted. It will save the rigid bodies with it.
+Proper streaming settings should, at this point, be already properly set, however, lets verify these are correct. In Motive open the Data Streaming Panel and verify that the following settings are correct:
+* Local Interface
+* Up Axis
+* Multicast Interface
+* VRPN Broadcast Port
+
+Additionally make sure that 'Broadcast Frame Data' is checked under the VRPN Streaming Engine section.
+
+# Receiving Tracking Data With ROS
+Motive should now be streaming the Turtlebot's pose on the Optitrack network using the VRPN protocol, however, we still need to publish this data to a ROS topic. To do this we will use the vrpn_client_ros package. To accomplish this perform the following steps on your own computer:
+
+1. Connect to the 'Optitrack' wifi network
+2. In a terminal run `>> roscore`
+3. In a separate terminal run `roslaunch vrpn_client_ros tracking.launch`
+
+If everything has been set up correctly vrpn_client_ros should inform you that it has connected to a VRPN server and is now publishing pose data for 'TurtlebotA'. By default vrpn_client_ros will publish this data as a geometry_msgs/Pose msg to topic /vrpn_client_node/TurtlebotA/pose.
+
+# Shutting down:
+Please try not to save the project if prompted. It will save the imported rigid bodies with it.
