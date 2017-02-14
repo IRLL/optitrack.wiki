@@ -1,7 +1,7 @@
 # Getting Started
 This is a quick start guide to tracking robots with the Optitrack system and integrating the output with ROS. Optitrack uses an array of cameras to identify optical markers and can group collections of markers into rigid bodies. This tutorial will use pre-made rigid bodies, however, custom rigid bodies can be easily created (see [Defining Rigid Bodies](https://github.com/IRLL/Optitrack/wiki/Defining-Rigid-Bodies)).
 
-Software needed can be found here: [Optitrack Software](https://github.com/IRLL/Optitrack)
+Please follow the [Software Setup Guide](https://github.com/IRLL/Optitrack/wiki/Software-Setup) before proceeding.
 
 Note: All files and paths on the Optitrack computer are relative to C:\Users\Optitrack\Documents\ROS_Robot_Tracking\
 
@@ -35,7 +35,9 @@ Motive should now be streaming the Turtlebot's pose on the Optitrack network usi
 
 If everything has been set up correctly vrpn_client_ros should inform you that it has connected to a VRPN server and is now publishing pose data for 'TurtlebotA'. By default vrpn_client_ros will publish this data as a geometry_msgs/Pose msg to topic /vrpn_client_node/TurtlebotA/pose.
 
-Run `rostopic echo /vrpn_client_node/TurtlebotA/pose` to verify that pose data is being published.
+You can run `rostopic echo /vrpn_client_node/TurtlebotA/pose` to verify that pose data is being published.
+
+See [Optitrack Utilities](https://github.com/IRLL/Optitrack/wiki/Optitrack-Utilities) to obtain a set of utilities that simplify working with Optitrack and ROS.
 
 ## Shutting down:
 Please try not to save the project if prompted. It will save the imported rigid bodies with it.
