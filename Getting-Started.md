@@ -5,14 +5,14 @@ Software needed can be found here: [Optitrack Software](https://github.com/IRLL/
 
 Note: All files and paths on the Optitrack computer are relative to C:\Users\Optitrack\Documents\ROS_Robot_Tracking\
 
-# Preparation
+## Preparation
 In this tutorial we will be tracking a Turtlebot. Initial preparation consists of the following steps:
 
 1. Place markers on a Turtlebot according to ([TurtlebotA](https://github.com/IRLL/Optitrack/wiki/Rigid-Bodies#turtlebota)).
 2. Turn on Optitrack system. Make sure that all cameras are lit up and the Optitrack computer is running.
 3. Start up the Motive tracking software.
 
-# Tracking Robot
+## Tracking Robot
 The following steps will set up Motive with the proper calibration and rigid body settings.
 
 1. Open project Streaming.ttp
@@ -26,7 +26,7 @@ Proper streaming settings should, at this point, be already properly set, howeve
 
 Additionally make sure that 'Broadcast Frame Data' is checked under the VRPN Streaming Engine section.
 
-# Receiving Tracking Data With ROS
+## Receiving Tracking Data With ROS
 Motive should now be streaming the Turtlebot's pose on the Optitrack network using the VRPN protocol, however, we still need to publish this data to a ROS topic. To do this we will use the vrpn_client_ros package. To accomplish this perform the following steps on your own computer:
 
 1. Connect to the 'Optitrack' wifi network
@@ -35,5 +35,5 @@ Motive should now be streaming the Turtlebot's pose on the Optitrack network usi
 
 If everything has been set up correctly vrpn_client_ros should inform you that it has connected to a VRPN server and is now publishing pose data for 'TurtlebotA'. By default vrpn_client_ros will publish this data as a geometry_msgs/Pose msg to topic /vrpn_client_node/TurtlebotA/pose.
 
-# Shutting down:
+## Shutting down:
 Please try not to save the project if prompted. It will save the imported rigid bodies with it.
