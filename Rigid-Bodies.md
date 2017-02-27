@@ -5,7 +5,10 @@ These are some predefined marker layouts for some common robots. It is best to u
 The Turtlebot's use the spherical reflective markers and are screwed into the top plate using an M3 screw. Please make sure the threads are aligned as the marker threading is quite soft.
 
 ### TurtlebotA
-TODO: Picture of marker layout here
+[![TurtlebotALayout](https://github.com/IRLL/optitrack/blob/master/docs/RigidBodyLayouts/TurtlebotALayout.jpg)](https://raw.githubusercontent.com/IRLL/optitrack/master/docs/RigidBodyLayouts/TurtlebotALayout.jpg)
+
+Rigidbody File: ArDroneA.tra
+
 
 ### TurtlebotB
 TODO: Picture of marker layout here
