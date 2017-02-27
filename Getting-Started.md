@@ -9,9 +9,11 @@ Note: All files and paths on the Optitrack computer are relative to C:\Users\Opt
 In this tutorial we will be tracking an ArDrone. Initial preparation consists of the following steps:
 
 1. Use the ArDrone frame as defined here ([ArDroneA](https://github.com/IRLL/Optitrack/wiki/Rigid-Bodies#ardronea)).
-
 2. Turn on Optitrack system. Make sure that all cameras are lit up and the Optitrack computer is running.
 3. Start up the Motive tracking software.
+
+![Motive Start Up Screen](https://github.com/IRLL/optitrack/blob/master/docs/GettingStartedScreenshots/OpenExistingProject.png)
+
 
 ## Tracking Robot
 The following steps will set up Motive with the proper calibration and rigid body settings.
@@ -19,11 +21,15 @@ The following steps will set up Motive with the proper calibration and rigid bod
 1. Open project Streaming.ttp
 2. Drag and drop ArDroneA.tra from the 'Rigid Bodies' folder into Motive.
 
-Proper streaming settings should, at this point, be already properly set, however, lets verify these are correct. In Motive open the Data Streaming Panel and verify that the following settings are correct:
+![ArDroneA Imported](https://github.com/IRLL/optitrack/blob/master/docs/GettingStartedScreenshots/ArDroneAImported.png)
+
+Proper streaming settings should, at this point, be already properly set, however, lets verify these are correct. In Motive open the Data Streaming Panel and verify that the following settings match with what is shown in the screenshot:
 * Local Interface
 * Up Axis
 * Multicast Interface
 * VRPN Broadcast Port
+
+![Streaming Pane](https://github.com/IRLL/optitrack/blob/master/docs/GettingStartedScreenshots/StreamingPane.png)
 
 Additionally make sure that 'Broadcast Frame Data' is checked under the VRPN Streaming Engine section.
 
@@ -36,7 +42,11 @@ Motive should now be streaming the ArDrone's pose on the Optitrack network using
 
 If everything has been set up correctly vrpn_client_ros should inform you that it has connected to a VRPN server and is now publishing pose data for 'ArDroneA'. By default vrpn_client_ros will publish this data as a geometry_msgs/Pose msg to topic /vrpn_client_node/ArDroneA/pose.
 
+![tracking.launch](https://github.com/IRLL/optitrack/blob/master/docs/GettingStartedScreenshots/RunTrackingLaunch.png)
+
 You can run `rostopic echo /vrpn_client_node/ArDroneA/pose` to verify that pose data is being published.
+
+![Echo ArDroneA Pose Topic](https://github.com/IRLL/optitrack/blob/master/docs/GettingStartedScreenshots/EchoTopic.png)
 
 See [Optitrack Utilities](https://github.com/IRLL/Optitrack/wiki/Optitrack-Utilities) to obtain a set of utilities that simplify working with Optitrack and ROS.
 
