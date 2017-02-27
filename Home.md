@@ -1,1 +1,1 @@
-Welcome to the Optitrack wiki!
+[Getting Started](https://github.com/IRLL/optitrack/wiki/Getting-Started)
