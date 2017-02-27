@@ -13,6 +13,8 @@ To obtain the VRPN client code clone the vrpn_client_ros package and place it in
     cd my_ros_workspace/
     git clone git@github.com:IRLL/vrpn_client_ros.git
 
+Then make sure it is built by running `catkin_make` from within your ROS workspace.
+
 ## Optitrack Utilities
 A set of utilities for working with the ROS output of the VRPN client can be obtained using the following:
 
