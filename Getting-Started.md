@@ -38,7 +38,7 @@ Additionally make sure that 'Broadcast Frame Data' is checked under the VRPN Str
 ## Receiving Tracking Data With ROS
 Motive should now be streaming the ArDrone's pose on the Optitrack network using the VRPN protocol, however, we still need to publish this data to a ROS topic. To do this we will use the vrpn_client_ros package. To accomplish this perform the following steps on your own computer:
 
-1. Connect to the 'Optitrack' wifi network
+1. Connect to the 'Optitrack' wifi network. Password: `gocougs!`
 2. In a terminal run `roscore`
 3. In a separate terminal run `roslaunch vrpn_client_ros tracking.launch`
 
