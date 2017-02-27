@@ -8,7 +8,7 @@ Note: All files and paths on the Optitrack computer are relative to C:\Users\Opt
 ## Preparation
 In this tutorial we will be tracking an ArDrone. Initial preparation consists of the following steps:
 
-1. Use the ArDrone frame as defined here ([ArDroneA](https://github.com/IRLL/Optitrack/wiki/Rigid-Bodies#ardronea)).
+1. Use the ArDrone frame as defined here ([ArDroneA](https://github.com/IRLL/optitrack/wiki/Rigid-Bodies#ardronea)).
 2. Turn on Optitrack system. Make sure that all cameras are lit up and the Optitrack computer is running.
 3. Start up the Motive tracking software.
 
