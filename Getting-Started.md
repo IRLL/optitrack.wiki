@@ -6,9 +6,10 @@ Please follow the [Software Setup Guide](https://github.com/IRLL/Optitrack/wiki/
 Note: All files and paths on the Optitrack computer are relative to C:\Users\Optitrack\Documents\ROS_Robot_Tracking\
 
 ## Preparation
-In this tutorial we will be tracking a Turtlebot. Initial preparation consists of the following steps:
+In this tutorial we will be tracking an ArDrone. Initial preparation consists of the following steps:
 
-1. Place markers on a Turtlebot according to ([TurtlebotA](https://github.com/IRLL/Optitrack/wiki/Rigid-Bodies#turtlebota)).
+1. Use the ArDrone frame as defined here ([ArDroneA](https://github.com/IRLL/Optitrack/wiki/Rigid-Bodies#ardronea)).
+
 2. Turn on Optitrack system. Make sure that all cameras are lit up and the Optitrack computer is running.
 3. Start up the Motive tracking software.
 
@@ -16,7 +17,7 @@ In this tutorial we will be tracking a Turtlebot. Initial preparation consists o
 The following steps will set up Motive with the proper calibration and rigid body settings.
 
 1. Open project Streaming.ttp
-2. Drag and drop TurtlebotA.tra from the 'Rigid Bodies' folder into Motive.
+2. Drag and drop ArDroneA.tra from the 'Rigid Bodies' folder into Motive.
 
 Proper streaming settings should, at this point, be already properly set, however, lets verify these are correct. In Motive open the Data Streaming Panel and verify that the following settings are correct:
 * Local Interface
@@ -27,15 +28,15 @@ Proper streaming settings should, at this point, be already properly set, howeve
 Additionally make sure that 'Broadcast Frame Data' is checked under the VRPN Streaming Engine section.
 
 ## Receiving Tracking Data With ROS
-Motive should now be streaming the Turtlebot's pose on the Optitrack network using the VRPN protocol, however, we still need to publish this data to a ROS topic. To do this we will use the vrpn_client_ros package. To accomplish this perform the following steps on your own computer:
+Motive should now be streaming the ArDrone's pose on the Optitrack network using the VRPN protocol, however, we still need to publish this data to a ROS topic. To do this we will use the vrpn_client_ros package. To accomplish this perform the following steps on your own computer:
 
 1. Connect to the 'Optitrack' wifi network
 2. In a terminal run `roscore`
 3. In a separate terminal run `roslaunch vrpn_client_ros tracking.launch`
 
-If everything has been set up correctly vrpn_client_ros should inform you that it has connected to a VRPN server and is now publishing pose data for 'TurtlebotA'. By default vrpn_client_ros will publish this data as a geometry_msgs/Pose msg to topic /vrpn_client_node/TurtlebotA/pose.
+If everything has been set up correctly vrpn_client_ros should inform you that it has connected to a VRPN server and is now publishing pose data for 'ArDroneA'. By default vrpn_client_ros will publish this data as a geometry_msgs/Pose msg to topic /vrpn_client_node/ArDroneA/pose.
 
-You can run `rostopic echo /vrpn_client_node/TurtlebotA/pose` to verify that pose data is being published.
+You can run `rostopic echo /vrpn_client_node/ArDroneA/pose` to verify that pose data is being published.
 
 See [Optitrack Utilities](https://github.com/IRLL/Optitrack/wiki/Optitrack-Utilities) to obtain a set of utilities that simplify working with Optitrack and ROS.
 
