@@ -1,1 +1,2 @@
-# Intro
+# Tracking a Custom Rigid Body
+This section will cover some general tips for marking and tracking an object or robot of your own. The first place to start is reading the official Optitrack wiki page on [Rigid Body Tracking](http://wiki.optitrack.com/index.php?title=Rigid_Body_Tracking). 
