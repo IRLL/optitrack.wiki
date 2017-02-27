@@ -7,7 +7,7 @@ The Turtlebot's use the spherical reflective markers and are screwed into the to
 ### TurtlebotA
 [![TurtlebotALayout](https://github.com/IRLL/optitrack/blob/master/docs/RigidBodyLayouts/TurtlebotALayout.jpg)](https://raw.githubusercontent.com/IRLL/optitrack/master/docs/RigidBodyLayouts/TurtlebotALayout.jpg)
 
-Rigidbody File: ArDroneA.tra
+Rigidbody File: TurtlebotA.tra
 
 
 ### TurtlebotB
